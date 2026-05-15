@@ -1,0 +1,30 @@
+# prompts.txt
+# All prompts used during development of this project (for Audio Bee submission)
+# ─────────────────────────────────────────────────────────────────────────────
+
+1. "Write a Playwright Python scraper for ekantipur.com that extracts the top 5
+   entertainment news articles (title, image_url, category, author) and the
+   Cartoon of the Day (title, image_url, author). Use uv as the package manager.
+   Handle dynamic content, lazy-loaded images, and Nepali (Devanagari) text.
+   Output results to output.json with ensure_ascii=False."
+
+2. "The entertainment section URL is https://ekantipur.com/entertainment. Add
+   fallback selector logic so the scraper tries multiple CSS selector patterns
+   (article.normal-news, .news-item, .story-item, article) in case the site
+   structure changes."
+
+3. "For the cartoon section, ekantipur may host it at /cartoon or on the homepage.
+   Add a loop that tries multiple URLs and looks for a container with class
+   containing 'cartoon' or 'vyangya', falling back to locating the Nepali heading
+   text व्यंग्यचित्र and walking up to its nearest <section> ancestor."
+
+4. "Add a helper function extract_image_url() that handles lazy-loading by checking
+   data-src, data-lazy-src, and data-original attributes before falling back to src,
+   and filters out placeholder/base64 values."
+
+5. "Add make_absolute(), safe_text(), and safe_attr() utility functions so all
+   element access is wrapped in try/except and relative URLs are resolved to
+   full absolute URLs."
+
+6. "Generate a pyproject.toml compatible with uv, targeting Python 3.11+ and
+   depending on playwright>=1.44.0."
